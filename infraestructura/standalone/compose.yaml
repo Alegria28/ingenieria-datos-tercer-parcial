@@ -1,0 +1,43 @@
+name: farmabajio-eduardo-standalone
+
+services:
+  mongo:
+    image: mongo:7.0.14
+    container_name: fb-edu-standalone
+    hostname: standalone
+    restart: unless-stopped
+    command:
+      - mongod
+      - --bind_ip_all
+      - --port
+      - "27017"
+      - --wiredTigerCacheSizeGB
+      - "0.5"
+    ports:
+      # Solo accesible desde el anfitrion: evita exponer MongoDB a la red.
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - datos:/data/db
+      - ../../scripts:/scripts:ro
+    healthcheck:
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --eval
+        - "quit(db.adminCommand({ping: 1}).ok ? 0 : 1)"
+      interval: 5s
+      timeout: 10s
+      retries: 24
+      start_period: 10s
+    networks:
+      - labnet
+
+volumes:
+  datos:
+    name: fb-edu-standalone-datos
+
+networks:
+  labnet:
+    name: fb-edu-standalone-net
+    driver: bridge

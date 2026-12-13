@@ -1,0 +1,14 @@
+CASO: receta sin paciente
+  rechazado: true
+  codigo: 121 (sin codeName)
+  mensaje: Document failed validation
+CASO: receta sin medicamentos
+  rechazado: true
+  codigo: 121 (sin codeName)
+  mensaje: Document failed validation
+CASO: receta con arreglo de medicamentos vacio
+  rechazado: true
+  codigo: 121 (sin codeName)
+  mensaje: Document failed validation
+Documentos en recetas despues de las pruebas: 10000
+RESULTADO: OK. Todos los documentos invalidos fueron rechazados con codigo 121.

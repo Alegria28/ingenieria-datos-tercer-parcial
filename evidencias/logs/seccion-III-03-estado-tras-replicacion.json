@@ -1,0 +1,27 @@
+{
+  "ok": 1,
+  "conjunto": "rs0",
+  "mi_host": "rs1:27017",
+  "primario_actual": "rs1:27017",
+  "es_primario": true,
+  "miembros": [
+    {
+      "nombre": "rs1:27017",
+      "estado": "PRIMARY",
+      "salud": 1,
+      "uptime_segundos": 45
+    },
+    {
+      "nombre": "rs2:27017",
+      "estado": "SECONDARY",
+      "salud": 1,
+      "uptime_segundos": 38
+    },
+    {
+      "nombre": "rs3:27017",
+      "estado": "SECONDARY",
+      "salud": 1,
+      "uptime_segundos": 38
+    }
+  ]
+}

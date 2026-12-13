@@ -1,0 +1,113 @@
+
+[1;34m[09:21:58][0m Levantando config server y shards (proyecto farmabajio-eduardo-sharding)...
+[1;32m[OK][0m Contenedor fb-edu-cfg1 disponible (healthy).
+[1;32m[OK][0m Contenedor fb-edu-shard1 disponible (healthy).
+[1;32m[OK][0m Contenedor fb-edu-shard2 disponible (healthy).
+
+[1;34m[09:22:05][0m Inicializando replica set del config server (cfgrs)...
+Replica set cfgrs sin inicializar (NotYetInitialized).
+{
+  ok: 1
+}
+[1;32m[OK][0m Config server primario disponible
+
+[1;34m[09:22:05][0m Inicializando replica set shard1rs...
+Replica set shard1rs sin inicializar (NotYetInitialized).
+{
+  ok: 1
+}
+[1;32m[OK][0m Shard 1 primario disponible
+
+[1;34m[09:22:06][0m Inicializando replica set shard2rs...
+Replica set shard2rs sin inicializar (NotYetInitialized).
+{
+  ok: 1
+}
+[1;32m[OK][0m Shard 2 primario disponible
+
+[1;34m[09:22:07][0m Arrancando mongos...
+[1;32m[OK][0m Router mongos disponible
+[1;32m[OK][0m Contenedor fb-edu-mongos disponible (healthy).
+
+[1;34m[09:22:13][0m Registrando shards y habilitando farmabajio.ventas...
+Registrando shard1rs/shard1:27017...
+{
+  shardAdded: 'shard1rs',
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797175333, i: 5 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797175333, i: 5 })
+}
+Registrando shard2rs/shard2:27017...
+{
+  shardAdded: 'shard2rs',
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797175334, i: 7 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797175333, i: 8 })
+}
+Sharding habilitado para la base farmabajio.
+{
+  collectionsharded: 'farmabajio.ventas',
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797175334, i: 61 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797175334, i: 61 })
+}
+
+--- sh.status() ---
+
+[1;34m[09:22:14][0m Verificando que el cluster reconoce los dos shards...
+{
+  "shards": [
+    {
+      "id": "shard1rs",
+      "host": "shard1rs/shard1:27017",
+      "estado": 1,
+      "replica_set": null
+    },
+    {
+      "id": "shard2rs",
+      "host": "shard2rs/shard2:27017",
+      "estado": 1,
+      "replica_set": null
+    }
+  ],
+  "bases_de_datos": [
+    "admin",
+    "config",
+    "farmabajio"
+  ],
+  "coleccion_ventas": {
+    "shard_key": {
+      "folio": "hashed"
+    },
+    "unico": false,
+    "no_balancear": false
+  },
+  "balanceador": {
+    "modo": "full",
+    "en_ronda": false,
+    "rondas": {
+      "low": 1,
+      "high": 0,
+      "unsigned": false
+    }
+  }
+}
+[1;32m[OK][0m Cluster de sharding listo. mongos en 127.0.0.1:27200

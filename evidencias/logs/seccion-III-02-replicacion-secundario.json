@@ -1,0 +1,15 @@
+{
+  "servidor_que_respondio": "rs2:27017",
+  "primario_del_conjunto": "rs1:27017",
+  "es_primario": false,
+  "total_recetas_visibles": 30,
+  "folio_testigo_encontrado": true,
+  "testigo": {
+    "folio": "REC-EDU-RS-0001",
+    "paciente": {
+      "nombre": "Paciente Replica 01",
+      "curp": "FBAJRS0001HAGU0001",
+      "fechaNacimiento": "1985-05-15T00:00:00.000Z"
+    }
+  }
+}

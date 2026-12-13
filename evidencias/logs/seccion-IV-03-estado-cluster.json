@@ -1,0 +1,37 @@
+{
+  "shards": [
+    {
+      "id": "shard1rs",
+      "host": "shard1rs/shard1:27017",
+      "estado": 1,
+      "replica_set": null
+    },
+    {
+      "id": "shard2rs",
+      "host": "shard2rs/shard2:27017",
+      "estado": 1,
+      "replica_set": null
+    }
+  ],
+  "bases_de_datos": [
+    "admin",
+    "config",
+    "farmabajio"
+  ],
+  "coleccion_ventas": {
+    "shard_key": {
+      "folio": "hashed"
+    },
+    "unico": false,
+    "no_balancear": false
+  },
+  "balanceador": {
+    "modo": "full",
+    "en_ronda": false,
+    "rondas": {
+      "low": 2,
+      "high": 0,
+      "unsigned": false
+    }
+  }
+}

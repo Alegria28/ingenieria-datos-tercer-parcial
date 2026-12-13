@@ -1,0 +1,7 @@
+
+[1;34m[09:21:31][0m Identificando dinamicamente el primario...
+[1;32m[OK][0m Primario: rs1:27017 (mongo1)
+
+[1;34m[09:21:31][0m Insertando recetas de prueba en el primario...
+Insertadas 30 recetas en el primario rs1:27017
+Folio testigo: REC-EDU-RS-0001

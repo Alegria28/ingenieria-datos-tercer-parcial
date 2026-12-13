@@ -1,0 +1,32 @@
+{
+  "consulta": {
+    "folio": "FBAJ-EDU-000001"
+  },
+  "etapa_mongos": "SINGLE_SHARD",
+  "shards_involucrados": [
+    "shard2rs"
+  ],
+  "nShards": 1,
+  "nReturned": 1,
+  "totalDocsExamined": 1,
+  "totalKeysExamined": 1,
+  "executionTimeMillis": 0,
+  "detalle_por_shard": {
+    "shard2rs": {
+      "etapas_plan": [
+        "FETCH",
+        "IXSCAN"
+      ],
+      "ejecucion": {
+        "nReturned": 1,
+        "totalDocsExamined": 1,
+        "totalKeysExamined": 1,
+        "executionTimeMillis": 0,
+        "etapas": [
+          "FETCH",
+          "IXSCAN"
+        ]
+      }
+    }
+  }
+}

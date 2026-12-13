@@ -1,0 +1,49 @@
+{
+  "consulta": {
+    "sucursal": "Aguascalientes"
+  },
+  "etapa_mongos": "SHARD_MERGE",
+  "shards_involucrados": [
+    "shard2rs",
+    "shard1rs"
+  ],
+  "nShards": 2,
+  "nReturned": 16665,
+  "totalDocsExamined": 50000,
+  "totalKeysExamined": 0,
+  "executionTimeMillis": 12,
+  "detalle_por_shard": {
+    "shard2rs": {
+      "etapas_plan": [
+        "SHARDING_FILTER",
+        "COLLSCAN"
+      ],
+      "ejecucion": {
+        "nReturned": 8402,
+        "totalDocsExamined": 25098,
+        "totalKeysExamined": 0,
+        "executionTimeMillis": 11,
+        "etapas": [
+          "SHARDING_FILTER",
+          "COLLSCAN"
+        ]
+      }
+    },
+    "shard1rs": {
+      "etapas_plan": [
+        "SHARDING_FILTER",
+        "COLLSCAN"
+      ],
+      "ejecucion": {
+        "nReturned": 8263,
+        "totalDocsExamined": 24902,
+        "totalKeysExamined": 0,
+        "executionTimeMillis": 11,
+        "etapas": [
+          "SHARDING_FILTER",
+          "COLLSCAN"
+        ]
+      }
+    }
+  }
+}

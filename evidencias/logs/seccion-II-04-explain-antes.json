@@ -1,0 +1,24 @@
+{
+  "consulta": {
+    "paciente.curp": "FBAJ000017HAGU0017"
+  },
+  "indice_paciente_curp_presente": false,
+  "nReturned": 5,
+  "totalDocsExamined": 10000,
+  "totalKeysExamined": 0,
+  "executionTimeMillis": 3,
+  "etapas_detectadas": [
+    "COLLSCAN"
+  ],
+  "usa_collscan": true,
+  "usa_ixscan": false,
+  "winningPlan": {
+    "stage": "COLLSCAN",
+    "filter": {
+      "paciente.curp": {
+        "$eq": "FBAJ000017HAGU0017"
+      }
+    },
+    "direction": "forward"
+  }
+}

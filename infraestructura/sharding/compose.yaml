@@ -1,0 +1,135 @@
+name: farmabajio-eduardo-sharding
+
+x-mongo-comun: &mongo-comun
+  image: mongo:7.0.14
+  restart: unless-stopped
+  volumes:
+    - ../../scripts:/scripts:ro
+  healthcheck:
+    test:
+      - CMD
+      - mongosh
+      - --quiet
+      - --eval
+      - "quit(db.adminCommand({ping: 1}).ok ? 0 : 1)"
+    interval: 5s
+    timeout: 10s
+    retries: 24
+    start_period: 10s
+
+services:
+  cfg1:
+    <<: *mongo-comun
+    container_name: fb-edu-cfg1
+    hostname: cfg1
+    command:
+      - mongod
+      - --configsvr
+      - --replSet
+      - cfgrs
+      - --bind_ip_all
+      - --port
+      - "27017"
+      - --wiredTigerCacheSizeGB
+      - "0.25"
+    ports:
+      - "127.0.0.1:27201:27017"
+    volumes:
+      - ../../scripts:/scripts:ro
+      - cfg1_datos:/data/db
+    networks:
+      - shardnet
+
+  shard1:
+    <<: *mongo-comun
+    container_name: fb-edu-shard1
+    hostname: shard1
+    command:
+      - mongod
+      - --shardsvr
+      - --replSet
+      - shard1rs
+      - --bind_ip_all
+      - --port
+      - "27017"
+      - --wiredTigerCacheSizeGB
+      - "0.25"
+    ports:
+      - "127.0.0.1:27211:27017"
+    volumes:
+      - ../../scripts:/scripts:ro
+      - shard1_datos:/data/db
+    networks:
+      - shardnet
+
+  shard2:
+    <<: *mongo-comun
+    container_name: fb-edu-shard2
+    hostname: shard2
+    command:
+      - mongod
+      - --shardsvr
+      - --replSet
+      - shard2rs
+      - --bind_ip_all
+      - --port
+      - "27017"
+      - --wiredTigerCacheSizeGB
+      - "0.25"
+    ports:
+      - "127.0.0.1:27212:27017"
+    volumes:
+      - ../../scripts:/scripts:ro
+      - shard2_datos:/data/db
+    networks:
+      - shardnet
+
+  mongos:
+    image: mongo:7.0.14
+    container_name: fb-edu-mongos
+    hostname: mongos
+    restart: unless-stopped
+    command:
+      - mongos
+      - --configdb
+      - cfgrs/cfg1:27017
+      - --bind_ip_all
+      - --port
+      - "27017"
+    ports:
+      - "127.0.0.1:27200:27017"
+    volumes:
+      - ../../scripts:/scripts:ro
+    depends_on:
+      cfg1:
+        condition: service_healthy
+      shard1:
+        condition: service_healthy
+      shard2:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --eval
+        - "quit(db.adminCommand({ping: 1}).ok ? 0 : 1)"
+      interval: 5s
+      timeout: 10s
+      retries: 36
+      start_period: 20s
+    networks:
+      - shardnet
+
+volumes:
+  cfg1_datos:
+    name: fb-edu-cfg1-datos
+  shard1_datos:
+    name: fb-edu-shard1-datos
+  shard2_datos:
+    name: fb-edu-shard2-datos
+
+networks:
+  shardnet:
+    name: fb-edu-shard-net
+    driver: bridge

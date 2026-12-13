@@ -1,0 +1,22 @@
+# Sistema
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Entornos y credenciales (no debe haber secretos en el repositorio)
+.env
+.env.*
+*.pem
+*.key
+
+# Artefactos temporales
+*.log.tmp
+reporte/reporte.html
+__pycache__/
+node_modules/
+.venv/
+
+# Editor
+.idea/
+.vscode/

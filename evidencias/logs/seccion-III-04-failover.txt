@@ -1,0 +1,48 @@
+Fecha: 2026-12-13T09:28:20-06:00
+Primario antes de la prueba: rs1:27017 (mongo1 / fb-edu-rs1)
+Observador: mongo2
+
+--- Deteniendo el contenedor del primario con docker compose stop ---
+
+Nuevo primario: rs2:27017 (mongo2)
+Tiempo desde 'docker compose stop' hasta detectar el nuevo primario: 303 ms
+
+--- Estado del replica set despues de la eleccion ---
+{
+  "ok": 1,
+  "conjunto": "rs0",
+  "mi_host": "rs2:27017",
+  "primario_actual": "rs2:27017",
+  "es_primario": true,
+  "miembros": [
+    {
+      "nombre": "rs1:27017",
+      "estado": "SECONDARY",
+      "salud": 1,
+      "uptime_segundos": 28
+    },
+    {
+      "nombre": "rs2:27017",
+      "estado": "PRIMARY",
+      "salud": 1,
+      "uptime_segundos": 35
+    },
+    {
+      "nombre": "rs3:27017",
+      "estado": "SECONDARY",
+      "salud": 1,
+      "uptime_segundos": 28
+    }
+  ]
+}
+
+--- Prueba de escritura en el nuevo primario ---
+ESCRITURA_OK en rs2:27017
+Total de recetas ahora: 31
+Disponibilidad de escritura: OK
+
+--- Reiniciando el primario anterior (mongo1) ---
+Esperando a que rs1:27017 se reincorpore al replica set...
+Estado del primario anterior tras reincorporarse: SECONDARY
+
+--- Estado final del replica set ---

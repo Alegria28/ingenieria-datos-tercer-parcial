@@ -1,0 +1,70 @@
+shardingVersion
+{ _id: 1, clusterId: ObjectId('6b1eb81dc6948356890c312e') }
+---
+shards
+[
+  {
+    _id: 'shard1rs',
+    host: 'shard1rs/shard1:27017',
+    state: 1,
+    topologyTime: Timestamp({ t: 1797175333, i: 2 })
+  },
+  {
+    _id: 'shard2rs',
+    host: 'shard2rs/shard2:27017',
+    state: 1,
+    topologyTime: Timestamp({ t: 1797175333, i: 6 })
+  }
+]
+---
+active mongoses
+[ { '7.0.14': 1 } ]
+---
+autosplit
+{ 'Currently enabled': 'yes' }
+---
+balancer
+{
+  'Currently enabled': 'yes',
+  'Currently running': 'no',
+  'Failed balancer rounds in last 5 attempts': 0,
+  'Migration Results for the last 24 hours': 'No recent migrations'
+}
+---
+databases
+[
+  {
+    database: { _id: 'config', primary: 'config', partitioned: true },
+    collections: {}
+  },
+  {
+    database: {
+      _id: 'farmabajio',
+      primary: 'shard2rs',
+      partitioned: false,
+      version: {
+        uuid: UUID('1a469b2b-be07-4fb2-a783-531b11adad9f'),
+        timestamp: Timestamp({ t: 1797175334, i: 7 }),
+        lastMod: 1
+      }
+    },
+    collections: {
+      'farmabajio.ventas': {
+        shardKey: { folio: 'hashed' },
+        unique: false,
+        balancing: true,
+        chunkMetadata: [
+          { shard: 'shard1rs', nChunks: 2 },
+          { shard: 'shard2rs', nChunks: 2 }
+        ],
+        chunks: [
+          { min: { folio: MinKey() }, max: { folio: Long('-4611686018427387902') }, 'on shard': 'shard2rs', 'last modified': Timestamp({ t: 1, i: 0 }) },
+          { min: { folio: Long('-4611686018427387902') }, max: { folio: Long('0') }, 'on shard': 'shard2rs', 'last modified': Timestamp({ t: 1, i: 1 }) },
+          { min: { folio: Long('0') }, max: { folio: Long('4611686018427387902') }, 'on shard': 'shard1rs', 'last modified': Timestamp({ t: 1, i: 2 }) },
+          { min: { folio: Long('4611686018427387902') }, max: { folio: MaxKey() }, 'on shard': 'shard1rs', 'last modified': Timestamp({ t: 1, i: 3 }) }
+        ],
+        tags: []
+      }
+    }
+  }
+]

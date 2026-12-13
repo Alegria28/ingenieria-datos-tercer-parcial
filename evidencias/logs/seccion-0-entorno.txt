@@ -1,0 +1,75 @@
+Fecha de ejecucion: 2026-12-11T17:21:00-06:00
+Estudiante: Eduardo Arturo Alegria Vela
+Directorio del proyecto: /home/alegria/Downloads/eduardo
+
+--- Sistema operativo ---
+Linux hp 6.18.66 #1-NixOS SMP PREEMPT_DYNAMIC Mon Nov 30 11:54:05 UTC 2026 x86_64 GNU/Linux
+
+--- Docker ---
+Client:
+ Version:           29.9.3
+ API version:       1.56
+ Go version:        go1.26.10
+ Git commit:        v29.9.3
+ Built:             Thu Jan  1 00:00:00 1970
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server:
+ Engine:
+  Version:          29.9.3
+  API version:      1.56 (minimum version 1.40)
+  Go version:       go1.26.10
+  Git commit:       v29.9.3
+  Built:            Tue Jan  1 00:00:00 1980
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.3.3
+  GitCommit:        refs/tags/v2.3.3
+ runc:
+  Version:          1.5.2
+  GitCommit:        
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        
+
+--- Docker Compose ---
+Docker Compose version 5.6.1
+
+--- Git ---
+git version 2.54.0
+
+--- GitHub CLI ---
+gh version 2.106.0 (2026-11-25)
+https://github.com/cli/cli/releases/tag/v2.106.0
+
+--- Imagen MongoDB fijada ---
+RepoTags=[mongo:7.0.14] Id=sha256:0032d2ca20db5fa34926f196c8a43b74e34ed239a7f2453ff1505b6f12ba8ea6 Created=2024-10-03T19:50:58Z
+
+--- Contenedores de este proyecto ---
+NAMES               IMAGE          STATUS                        PORTS
+fb-edu-mongos       mongo:7.0.14   Up About a minute (healthy)   127.0.0.1:27200->27017/tcp
+fb-edu-shard1       mongo:7.0.14   Up About a minute (healthy)   127.0.0.1:27211->27017/tcp
+fb-edu-shard2       mongo:7.0.14   Up About a minute (healthy)   127.0.0.1:27212->27017/tcp
+fb-edu-cfg1         mongo:7.0.14   Up About a minute (healthy)   127.0.0.1:27201->27017/tcp
+fb-edu-rs1          mongo:7.0.14   Up 2 minutes (healthy)        127.0.0.1:27101->27017/tcp
+fb-edu-rs3          mongo:7.0.14   Up 3 minutes (healthy)        127.0.0.1:27103->27017/tcp
+fb-edu-rs2          mongo:7.0.14   Up 3 minutes (healthy)        127.0.0.1:27102->27017/tcp
+fb-edu-standalone   mongo:7.0.14   Up 4 minutes (healthy)        127.0.0.1:27017->27017/tcp
+
+--- Redes de este proyecto ---
+NAME                    DRIVER
+fb-edu-rs-net           bridge
+fb-edu-shard-net        bridge
+fb-edu-standalone-net   bridge
+
+--- Volumenes de este proyecto ---
+VOLUME NAME               DRIVER
+fb-edu-cfg1-datos         local
+fb-edu-rs1-datos          local
+fb-edu-rs2-datos          local
+fb-edu-rs3-datos          local
+fb-edu-shard1-datos       local
+fb-edu-shard2-datos       local
+fb-edu-standalone-datos   local

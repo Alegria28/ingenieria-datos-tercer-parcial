@@ -1,0 +1,143 @@
+Base de datos: farmabajio
+Colecciones: recetas
+Total de recetas: 10000
+Pacientes distintos: 2000
+Sucursales: Aguascalientes, Jalisco, Zacatecas
+
+Documento de ejemplo:
+{
+  folio: 'REC-EDU-000001',
+  paciente: {
+    nombre: 'Raul Ramirez Gonzalez',
+    curp: 'FBAJ000000HAGU0000',
+    fechaNacimiento: ISODate('1961-07-18T00:00:00.000Z'),
+    telefono: '4491366764'
+  },
+  medico: {
+    nombre: 'Dra. Rosa Ibarra',
+    cedula: '5678901',
+    especialidad: 'Medicina Interna'
+  },
+  fecha: ISODate('2025-04-30T00:00:00.000Z'),
+  sucursal: 'Jalisco',
+  medicamentos: [
+    {
+      nombre: 'Losartan 50 mg',
+      dosis: '1 tableta cada 24 h',
+      cantidad: 2,
+      instrucciones: 'No exceder la dosis'
+    }
+  ],
+  diagnostico: 'Alergia estacional'
+}
+
+Opciones de la coleccion:
+{
+  validator: {
+    '$jsonSchema': {
+      bsonType: 'object',
+      required: [
+        'folio',
+        'paciente',
+        'medico',
+        'fecha',
+        'sucursal',
+        'medicamentos'
+      ],
+      additionalProperties: true,
+      properties: {
+        folio: {
+          bsonType: 'string',
+          minLength: 1
+        },
+        paciente: {
+          bsonType: 'object',
+          required: [
+            'nombre',
+            'curp'
+          ],
+          properties: {
+            nombre: {
+              bsonType: 'string',
+              minLength: 2
+            },
+            curp: {
+              bsonType: 'string',
+              minLength: 12
+            },
+            fechaNacimiento: {
+              bsonType: 'date'
+            },
+            telefono: {
+              bsonType: 'string'
+            }
+          }
+        },
+        medico: {
+          bsonType: 'object',
+          required: [
+            'nombre',
+            'cedula'
+          ],
+          properties: {
+            nombre: {
+              bsonType: 'string',
+              minLength: 2
+            },
+            cedula: {
+              bsonType: 'string',
+              minLength: 4
+            },
+            especialidad: {
+              bsonType: 'string'
+            }
+          }
+        },
+        fecha: {
+          bsonType: 'date'
+        },
+        sucursal: {
+          bsonType: 'string',
+          enum: [
+            'Aguascalientes',
+            'Zacatecas',
+            'Jalisco'
+          ]
+        },
+        medicamentos: {
+          bsonType: 'array',
+          minItems: 1,
+          items: {
+            bsonType: 'object',
+            required: [
+              'nombre',
+              'dosis'
+            ],
+            properties: {
+              nombre: {
+                bsonType: 'string',
+                minLength: 1
+              },
+              dosis: {
+                bsonType: 'string',
+                minLength: 1
+              },
+              cantidad: {
+                bsonType: 'int',
+                minimum: 1
+              },
+              instrucciones: {
+                bsonType: 'string'
+              }
+            }
+          }
+        },
+        diagnostico: {
+          bsonType: 'string'
+        }
+      }
+    }
+  },
+  validationLevel: 'strict',
+  validationAction: 'error'
+}

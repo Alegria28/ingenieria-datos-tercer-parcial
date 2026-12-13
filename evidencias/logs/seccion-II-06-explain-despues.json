@@ -1,0 +1,40 @@
+{
+  "consulta": {
+    "paciente.curp": "FBAJ000017HAGU0017"
+  },
+  "indice_paciente_curp_presente": true,
+  "nReturned": 5,
+  "totalDocsExamined": 5,
+  "totalKeysExamined": 5,
+  "executionTimeMillis": 0,
+  "etapas_detectadas": [
+    "FETCH",
+    "IXSCAN"
+  ],
+  "usa_collscan": false,
+  "usa_ixscan": true,
+  "winningPlan": {
+    "stage": "FETCH",
+    "inputStage": {
+      "stage": "IXSCAN",
+      "keyPattern": {
+        "paciente.curp": 1
+      },
+      "indexName": "paciente_curp_1",
+      "isMultiKey": false,
+      "multiKeyPaths": {
+        "paciente.curp": []
+      },
+      "isUnique": false,
+      "isSparse": false,
+      "isPartial": false,
+      "indexVersion": 2,
+      "direction": "forward",
+      "indexBounds": {
+        "paciente.curp": [
+          "[\"FBAJ000017HAGU0017\", \"FBAJ000017HAGU0017\"]"
+        ]
+      }
+    }
+  }
+}

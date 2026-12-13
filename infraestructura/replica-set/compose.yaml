@@ -1,0 +1,95 @@
+name: farmabajio-eduardo-replica-set
+
+x-mongo-comun: &mongo-comun
+  image: mongo:7.0.14
+  restart: unless-stopped
+  volumes:
+    - ../../scripts:/scripts:ro
+  healthcheck:
+    test:
+      - CMD
+      - mongosh
+      - --quiet
+      - --eval
+      - "quit(db.adminCommand({ping: 1}).ok ? 0 : 1)"
+    interval: 5s
+    timeout: 10s
+    retries: 24
+    start_period: 10s
+
+services:
+  mongo1:
+    <<: *mongo-comun
+    container_name: fb-edu-rs1
+    hostname: rs1
+    command:
+      - mongod
+      - --replSet
+      - rs0
+      - --bind_ip_all
+      - --port
+      - "27017"
+      - --wiredTigerCacheSizeGB
+      - "0.25"
+    ports:
+      - "127.0.0.1:27101:27017"
+    volumes:
+      - ../../scripts:/scripts:ro
+      - rs1_datos:/data/db
+    networks:
+      - rsnet
+
+  mongo2:
+    <<: *mongo-comun
+    container_name: fb-edu-rs2
+    hostname: rs2
+    command:
+      - mongod
+      - --replSet
+      - rs0
+      - --bind_ip_all
+      - --port
+      - "27017"
+      - --wiredTigerCacheSizeGB
+      - "0.25"
+    ports:
+      - "127.0.0.1:27102:27017"
+    volumes:
+      - ../../scripts:/scripts:ro
+      - rs2_datos:/data/db
+    networks:
+      - rsnet
+
+  mongo3:
+    <<: *mongo-comun
+    container_name: fb-edu-rs3
+    hostname: rs3
+    command:
+      - mongod
+      - --replSet
+      - rs0
+      - --bind_ip_all
+      - --port
+      - "27017"
+      - --wiredTigerCacheSizeGB
+      - "0.25"
+    ports:
+      - "127.0.0.1:27103:27017"
+    volumes:
+      - ../../scripts:/scripts:ro
+      - rs3_datos:/data/db
+    networks:
+      - rsnet
+
+volumes:
+  rs1_datos:
+    name: fb-edu-rs1-datos
+  rs2_datos:
+    name: fb-edu-rs2-datos
+  rs3_datos:
+    name: fb-edu-rs3-datos
+
+networks:
+  rsnet:
+    name: fb-edu-rs-net
+    driver: bridge

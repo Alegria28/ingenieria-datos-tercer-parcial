@@ -1,0 +1,61 @@
+Fecha de ejecucion: 2026-12-13T09:22:17-06:00
+Estudiante: Eduardo Arturo Alegria Vela
+
+Documentos totales vistos por mongos: 50000
+Documentos en shard1 (shard1rs): 24902
+Documentos en shard2 (shard2rs): 25098
+Suma de shards: 50000
+Consistencia: OK (la suma coincide con el total)
+
+--- Distribucion reportada por mongos ---
+Total de ventas visibles por mongos: 50000
+
+--- getShardDistribution() ---
+Shard shard1rs at shard1rs/shard1:27017
+{
+  data: '4.04MiB',
+  docs: 24902,
+  chunks: 2,
+  'estimated data per chunk': '2.02MiB',
+  'estimated docs per chunk': 12451
+}
+---
+Shard shard2rs at shard2rs/shard2:27017
+{
+  data: '4.07MiB',
+  docs: 25098,
+  chunks: 2,
+  'estimated data per chunk': '2.03MiB',
+  'estimated docs per chunk': 12549
+}
+---
+Totals
+{
+  data: '8.12MiB',
+  docs: 50000,
+  chunks: 4,
+  'Shard shard1rs': [
+    '49.8 % data',
+    '49.8 % docs in cluster',
+    '170B avg obj size on shard'
+  ],
+  'Shard shard2rs': [
+    '50.19 % data',
+    '50.19 % docs in cluster',
+    '170B avg obj size on shard'
+  ]
+}
+--- Chunks por shard (config.chunks) ---
+[
+  {
+    _id: 'shard1rs',
+    chunks: 2
+  },
+  {
+    _id: 'shard2rs',
+    chunks: 2
+  }
+]
+Resumen de consultas:
+  Consulta por folio  -> shards involucrados: 1
+  Consulta por sucursal -> shards involucrados: 2

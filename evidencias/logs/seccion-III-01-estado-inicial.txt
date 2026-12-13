@@ -1,0 +1,37 @@
+Fecha de ejecucion: 2026-12-13T09:21:31-06:00
+Estudiante: Eduardo Arturo Alegria Vela
+
+--- docker compose ps ---
+NAME         IMAGE          COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+fb-edu-rs1   mongo:7.0.14   "docker-entrypoint.s…"   mongo1    20 seconds ago   Up 19 seconds (healthy)   127.0.0.1:27101->27017/tcp
+fb-edu-rs2   mongo:7.0.14   "docker-entrypoint.s…"   mongo2    20 seconds ago   Up 19 seconds (healthy)   127.0.0.1:27102->27017/tcp
+fb-edu-rs3   mongo:7.0.14   "docker-entrypoint.s…"   mongo3    20 seconds ago   Up 19 seconds (healthy)   127.0.0.1:27103->27017/tcp
+
+--- rs.status() ---
+{
+  "ok": 1,
+  "conjunto": "rs0",
+  "mi_host": "rs1:27017",
+  "primario_actual": "rs1:27017",
+  "es_primario": true,
+  "miembros": [
+    {
+      "nombre": "rs1:27017",
+      "estado": "PRIMARY",
+      "salud": 1,
+      "uptime_segundos": 19
+    },
+    {
+      "nombre": "rs2:27017",
+      "estado": "SECONDARY",
+      "salud": 1,
+      "uptime_segundos": 12
+    },
+    {
+      "nombre": "rs3:27017",
+      "estado": "SECONDARY",
+      "salud": 1,
+      "uptime_segundos": 12
+    }
+  ]
+}
